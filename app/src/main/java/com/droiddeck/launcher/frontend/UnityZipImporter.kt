@@ -3,6 +3,7 @@ package com.droiddeck.launcher.frontend
 import android.content.Context
 import android.util.Log
 import com.droiddeck.launcher.R
+import com.droiddeck.launcher.session.GameEnvironmentStore
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -17,6 +18,17 @@ object UnityZipImporter {
 
     private fun gamesRoot(context: Context): File =
         File(context.getExternalFilesDir(null) ?: context.filesDir, "UnityGames")
+
+    fun isManaged(context: Context, folder: File?): Boolean {
+        if (folder == null) return false
+        return runCatching {
+            val root = gamesRoot(context.applicationContext).canonicalFile
+            folder.canonicalFile.path.startsWith(root.path + File.separator)
+        }.getOrDefault(false)
+    }
+
+    internal fun profileKey(game: AddedGames.Game): String =
+        java.lang.Integer.toUnsignedString(game.steamAppId ?: game.appId.toInt())
 
     private fun cleanName(name: String): String {
         val cleaned = name.substringBeforeLast('.', name)
@@ -60,9 +72,13 @@ object UnityZipImporter {
                 game = resultGame(AddedGames.addExe(app, exe))
                     ?: throw IOException(context.getString(R.string.unity_import_zip_empty))
             }
-            Log.i(TAG, "imported ${zip.name} as ${game.folder}")
+            val imported = game
+            (batch.added.ifEmpty { listOf(imported) }).forEach {
+                GameEnvironmentStore.setGameNoSteam(app, profileKey(it), true)
+            }
+            Log.i(TAG, "imported ${zip.name} as ${imported.folder}")
             installed = null
-            return game
+            return imported
         } catch (e: ZipException) {
             throw IOException(context.getString(R.string.unity_import_zip_bad), e)
         } finally {

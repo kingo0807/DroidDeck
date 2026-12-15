@@ -72,6 +72,7 @@ import com.droiddeck.launcher.ui.ConfirmDialog
 import com.droiddeck.launcher.ui.ControllerActions
 import com.droiddeck.launcher.input.ControllerPrefs
 import com.droiddeck.launcher.ui.FrontEndScreen
+import com.droiddeck.launcher.ui.UnityMobileHome
 import com.droiddeck.launcher.ui.FrontEndState
 import com.droiddeck.launcher.ui.FrontEndActions
 import com.droiddeck.launcher.frontend.CoverArt
@@ -623,9 +624,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
             ui.post {
                 saveBusy = null
                 result.onSuccess { game ->
-                    updateAddedGames(listOf(game.folder.path)) {
-                        navRequest = "app:${game.steamAppId ?: game.appId.toInt()}"
-                    }
+                    updateAddedGames(listOf(game.folder.path))
                     android.widget.Toast.makeText(this, getString(R.string.unity_import_zip_done, game.name), android.widget.Toast.LENGTH_LONG).show()
                 }.onFailure { e ->
                     Log.w(TAG, "import unity zip failed", e)
@@ -1470,7 +1469,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                     else -> null
                 }
                 com.droiddeck.launcher.ui.FloodBehind({ floodProgress }) {
-                FrontEndScreen(
+                UnityMobileHome(
                     FrontEndState(
                         installed = installed, ready = ready, available = available?.version, removalPending = removalPending, runtimeActionsBlocked = runtimeChangesBlocked(),
                         vkBridge = vkBridge, venus = venus, venusHostVulkan = venusHostVulkan, vkBridgeSafe = vkBridgeSafe, bridgeProtonDxvk = bridgeProtonDxvk, adreno = adrenoGpu,

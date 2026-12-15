@@ -4155,4 +4155,24 @@
     <string name="unity_import_zip_bad">这个文件不是有效的 ZIP 压缩包。</string>
     <string name="unity_import_zip_storage">无法创建游戏导入目录。</string>
     <string name="unity_import_zip_copy">解压游戏文件失败。</string>
+    <string name="unity_home_title">Unity 游戏</string>
+    <string name="unity_home_subtitle">在手机本地运行 · 不需要 Steam</string>
+    <string name="unity_home_import_zip">导入游戏 ZIP</string>
+    <string name="unity_home_runtime_preparing">正在准备运行环境</string>
+    <string name="unity_home_runtime_ready">运行环境已就绪</string>
+    <string name="unity_home_runtime_version">版本 %1$s</string>
+    <string name="unity_home_runtime_manage">管理</string>
+    <string name="unity_home_runtime_prepare">还没有运行环境</string>
+    <string name="unity_home_runtime_prepare_hint">第一次玩之前先安装一次，不需要 Steam 账号。</string>
+    <string name="unity_home_runtime_check">检查并安装运行环境</string>
+    <string name="unity_home_runtime_install">安装运行环境</string>
+    <string name="unity_home_running">游戏正在运行</string>
+    <string name="unity_home_resume">返回游戏</string>
+    <string name="unity_home_empty_title">还没有 Unity 游戏</string>
+    <string name="unity_home_empty_hint">把电脑上的 Unity 游戏文件夹压成 ZIP 后导入这里。\n压缩包里要包含游戏的 exe 文件。</string>
+    <string name="unity_home_empty_action">导入第一个游戏</string>
+    <string name="unity_home_starting">正在启动…</string>
+    <string name="unity_home_need_runtime">先安装运行环境</string>
+    <string name="unity_home_start">开始游戏</string>
+    <string name="unity_home_zip_hint">游戏的 exe 可以在 ZIP 根目录，也可以在压缩包里的某个文件夹中。</string>
 </resources>

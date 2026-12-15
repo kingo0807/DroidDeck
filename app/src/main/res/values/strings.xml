@@ -4527,4 +4527,24 @@
     <string name="unity_import_zip_bad">The file is not a valid ZIP archive.</string>
     <string name="unity_import_zip_storage">Cannot create a folder for the imported game.</string>
     <string name="unity_import_zip_copy">Could not extract the game files.</string>
+    <string name="unity_home_title">Unity games</string>
+    <string name="unity_home_subtitle">Runs locally on your phone · no Steam</string>
+    <string name="unity_home_import_zip">Import game ZIP</string>
+    <string name="unity_home_runtime_preparing">Preparing runtime</string>
+    <string name="unity_home_runtime_ready">Runtime ready</string>
+    <string name="unity_home_runtime_version">Version %1$s</string>
+    <string name="unity_home_runtime_manage">Manage</string>
+    <string name="unity_home_runtime_prepare">Runtime not installed yet</string>
+    <string name="unity_home_runtime_prepare_hint">Install it once before the first game. No Steam account is needed.</string>
+    <string name="unity_home_runtime_check">Check and install runtime</string>
+    <string name="unity_home_runtime_install">Install runtime</string>
+    <string name="unity_home_running">Game is running</string>
+    <string name="unity_home_resume">Back to game</string>
+    <string name="unity_home_empty_title">No Unity games yet</string>
+    <string name="unity_home_empty_hint">Zip the PC Unity game folder and import it here.\nThe archive must contain the game exe.</string>
+    <string name="unity_home_empty_action">Import your first game</string>
+    <string name="unity_home_starting">Starting…</string>
+    <string name="unity_home_need_runtime">Install runtime first</string>
+    <string name="unity_home_start">Start game</string>
+    <string name="unity_home_zip_hint">The game exe can be at the ZIP root or inside a top-level folder.</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.frontend
 
+import com.droiddeck.launcher.core.GameEnvironment
+import com.droiddeck.launcher.session.GameEnvironmentStore
 import com.droiddeck.launcher.session.SessionPrefs
 import java.io.File
 import java.io.IOException
@@ -78,5 +80,14 @@ class UnityZipImporterTest {
         val error = assertThrows(IOException::class.java) { UnityZipImporter.import(app, zip) }
         assertTrue(error.message.orEmpty().contains("unsafe", ignoreCase = true))
         assertFalse(File(app.getExternalFilesDir(null), "outside.txt").exists())
+    }
+
+    @Test fun importEnablesDirectLaunchWithoutSteam() {
+        val zip = zip("Direct.zip", mapOf("Direct/Direct.exe" to ByteArray(64)))
+        val game = UnityZipImporter.import(app, zip)
+        val scope = UnityZipImporter.profileKey(game)
+        assertTrue(GameEnvironment.gameNoSteam(GameEnvironmentStore.read(app), scope))
+        assertTrue(UnityZipImporter.isManaged(app, game.folder))
+        assertFalse(UnityZipImporter.isManaged(app, tmp.root))
     }
 }
