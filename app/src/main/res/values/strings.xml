@@ -30,7 +30,7 @@
     <string name="steamvr_recovery_cancel">Keep open</string>
     <string name="steamvr_recovery_restarting">Resetting graphics and reopening SteamVR…</string>
     <string name="steamvr_recovery_failed">DroidDeck could not restart automatically. Close the app completely, then reopen it.</string>
-    <string name="app_name">DroidDeck</string>
+    <string name="app_name">UnityMobile</string>
     <string name="steam_wall_label" translatable="false">DroidDeck Wall</string>
     <string name="wall_settings_fps" translatable="false">Frame rate (fps)</string>
     <string name="wall_settings_match" translatable="false">Match screen</string>
@@ -4514,4 +4514,17 @@
     <string name="steam_store_close_steam">Close Steam first</string>
     <string name="steam_store_session_wait">Pause the Steam download first</string>
     <string name="steam_store_linux_build">This game installs its Linux build. Install it from Steam.</string>
+    <string name="unity_import_zip_button">Import Unity ZIP</string>
+    <string name="unity_import_zip_title">Choose a Unity game ZIP</string>
+    <string name="unity_import_zip_working">Importing Unity game…</string>
+    <string name="unity_import_zip_done">Imported %1$s</string>
+    <string name="unity_import_zip_failed">Import failed: %1$s</string>
+    <string name="unity_import_zip_busy">Another game operation is still running</string>
+    <string name="unity_import_zip_unreadable">Cannot read the ZIP file.</string>
+    <string name="unity_import_zip_empty">No game executable was found in the ZIP.</string>
+    <string name="unity_import_zip_unsafe">The ZIP contains an unsafe path.</string>
+    <string name="unity_import_zip_too_large">The ZIP is too large to import.</string>
+    <string name="unity_import_zip_bad">The file is not a valid ZIP archive.</string>
+    <string name="unity_import_zip_storage">Cannot create a folder for the imported game.</string>
+    <string name="unity_import_zip_copy">Could not extract the game files.</string>
 </resources>

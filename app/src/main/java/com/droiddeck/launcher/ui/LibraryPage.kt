@@ -598,6 +598,7 @@ private fun LibraryEmpty(s: FrontEndState, a: FrontEndActions, modifier: Modifie
             PageHeader(stringResource(R.string.rail_games)) {
                 if (s.steamGamesX64) ClientTag()
                 if (!s.shortcutPicker) {
+                    SecondaryButton(stringResource(R.string.unity_import_zip_button), enabled = !s.busy, compact = true, modifier = Modifier.testTag("library-unity-import")) { a.onImportUnityZip() }
                     AddGameButton { GamesDialogState.adding = true }
                     ManageStoresChip()
                 }
@@ -788,7 +789,7 @@ private fun LibraryGrid(
         val empty = emptyText
         if (customEmpty) item(key = "custom-empty", span = { GridItemSpan(maxLineSpan) }) {
             val art = remember { wallArt() }
-            Box(Modifier.padding(top = 4.dp, bottom = 16.dp)) { CustomGamesCard(splashHeight, art) }
+            Box(Modifier.padding(top = 4.dp, bottom = 16.dp)) { CustomGamesCard(splashHeight, art) { a.onImportUnityZip() } }
         }
         else if (signInStore != null) item(key = "sign-in:${signInStore.id}", span = { GridItemSpan(maxLineSpan) }) {
             StoreTheme(signInStore) { Box(Modifier.padding(top = 4.dp, bottom = 16.dp)) { SignInCard(signInStore, splashHeight, inert = DevPreview.library != LibraryPreview.OFF) } }
@@ -903,6 +904,9 @@ private fun LibraryHeader(
         if (!soundMode) GameFileFolderActions(s, a)
         // No sign-out in a preview: it would sign the real account out.
         Store.byId(source)?.takeIf { !soundMode && DevPreview.library == LibraryPreview.OFF && StoresState.isSignedIn(it) }?.let { StoreAccountButton(it) }
+        if (!s.shortcutPicker && !soundMode && (source == Library.ADDED || source == LIBRARY_ALL)) {
+            SecondaryButton(stringResource(R.string.unity_import_zip_button), enabled = !s.busy, compact = true, modifier = Modifier.testTag("library-unity-import")) { a.onImportUnityZip() }
+        }
         if (!s.shortcutPicker && (soundMode || (source == Library.ADDED && total > 0))) AddGameButton { if (soundMode) onAddSoundtrack() else GamesDialogState.adding = true }
     }
     if (s.steamGamesX64 && narrow) Box(Modifier.padding(top = 4.dp)) { ClientTag() }
@@ -1002,10 +1006,13 @@ private fun StoreAccountButton(store: Store) {
 }
 
 @Composable
-private fun CustomGamesCard(height: androidx.compose.ui.unit.Dp, art: List<Any>) {
+private fun CustomGamesCard(height: androidx.compose.ui.unit.Dp, art: List<Any>, onImportUnityZip: () -> Unit) {
     HeroWallCard(stringResource(R.string.library_custom_games), art, sourceColours(Library.ADDED), height, Modifier.testTag("library-custom-empty")) {
-        PrimaryButton(stringResource(R.string.games_add), main = true, large = true, icon = Icons.Filled.Add, modifier = Modifier.testTag("library-custom-add")) {
-            GamesDialogState.adding = true
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrimaryButton(stringResource(R.string.games_add), main = true, large = true, icon = Icons.Filled.Add, modifier = Modifier.testTag("library-custom-add")) {
+                GamesDialogState.adding = true
+            }
+            SecondaryButton(stringResource(R.string.unity_import_zip_button), compact = true, modifier = Modifier.testTag("library-unity-import")) { onImportUnityZip() }
         }
     }
 }

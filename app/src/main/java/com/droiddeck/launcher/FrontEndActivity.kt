@@ -311,6 +311,9 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
         val then = onSavePicked.also { onSavePicked = null } ?: return@registerForActivityResult
         if (r.resultCode == RESULT_OK) InAppFilePicker.pickedFile(r.data)?.let(then)
     }
+    private val pickUnityZip = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        if (r.resultCode == RESULT_OK) InAppFilePicker.pickedFile(r.data)?.let { importUnityZip(it) }
+    }
     private val pickSaveDir = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val then = onSavePicked.also { onSavePicked = null } ?: return@registerForActivityResult
         if (r.resultCode == RESULT_OK) InAppFilePicker.pickedFile(r.data)?.let(then)
@@ -599,6 +602,37 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                 navRequest = "app:${game.steamAppId ?: game.appId.toInt()}"
             }
         }, "add-game-exe").start()
+    }
+    private fun launchUnityZipPicker() {
+        if (saveBusy != null || busy || LinuxRuntimeInstaller.isBusy() || SessionState.running) {
+            android.widget.Toast.makeText(this, R.string.unity_import_zip_busy, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        val downloads = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS).path
+        pickUnityZip.launch(InAppFilePicker.buildIntent(this, listOf("zip"), getString(R.string.unity_import_zip_title), downloads))
+    }
+    private fun importUnityZip(zip: File) {
+        if (saveBusy != null || busy || LinuxRuntimeInstaller.isBusy() || SessionState.running) {
+            android.widget.Toast.makeText(this, R.string.unity_import_zip_busy, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        saveBusy = getString(R.string.unity_import_zip_working)
+        android.widget.Toast.makeText(this, R.string.unity_import_zip_working, android.widget.Toast.LENGTH_SHORT).show()
+        Thread({
+            val result = runCatching { com.droiddeck.launcher.frontend.UnityZipImporter.import(applicationContext, zip) }
+            ui.post {
+                saveBusy = null
+                result.onSuccess { game ->
+                    updateAddedGames(listOf(game.folder.path)) {
+                        navRequest = "app:${game.steamAppId ?: game.appId.toInt()}"
+                    }
+                    android.widget.Toast.makeText(this, getString(R.string.unity_import_zip_done, game.name), android.widget.Toast.LENGTH_LONG).show()
+                }.onFailure { e ->
+                    Log.w(TAG, "import unity zip failed", e)
+                    android.widget.Toast.makeText(this, getString(R.string.unity_import_zip_failed, e.message ?: e.javaClass.simpleName), android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }, "import-unity-zip").start()
     }
     private var addedGamesArt by mutableStateOf(true)
     @Volatile private var artFetchRunning = false
@@ -1574,6 +1608,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                         onExportGameFile = { g -> pickGameExport(g) },
                         onSyncGameFiles = { pickGameExport(null) },
                         onAddGameExe = { path -> addGameExe(path) },
+                        onImportUnityZip = { launchUnityZipPicker() },
                         onAddedGamesChanged = { folders ->
                             val known = steamGames.mapNotNull { it.gameFiles?.path }.toSet()
                             updateAddedGames(folders, then = { if (folders.any { it !in known }) fetchAddedGameArt() })

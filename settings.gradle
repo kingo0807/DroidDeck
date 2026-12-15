@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DroidDeck"
+rootProject.name = "UnityMobile"
 include ':app', ':shortcuts'

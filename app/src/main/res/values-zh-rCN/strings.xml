@@ -7,7 +7,7 @@
     <string name="steamvr_recovery_cancel">保持打开</string>
     <string name="steamvr_recovery_restarting">正在重置图形并重新打开 SteamVR…</string>
     <string name="steamvr_recovery_failed">DroidDeck 无法自动重启。请完全关闭应用，然后重新打开。</string>
-    <string name="app_name">DroidDeck</string>
+    <string name="app_name">UnityMobile</string>
     <string-array name="loading_hints">
         <item>首次运行会下载 Steam，可能需要几分钟。</item>
         <item>你的手柄在 Steam 中显示为 Steam Deck 手柄。可在会话设置中切换为 Steam Controller、DualShock 4、DualSense 或 Xbox 360 手柄，下次会话生效。</item>
@@ -4142,4 +4142,17 @@
     <string name="glasses_shortcut_group">游戏内快捷方式</string>
     <string name="glasses_show_shortcut">显示 Smart Glasses 快捷方式</string>
     <string name="glasses_show_shortcut_hint">在游戏画面上显示悬浮的 Smart Glasses 按钮。</string>
+    <string name="unity_import_zip_button">导入 Unity 压缩包</string>
+    <string name="unity_import_zip_title">选择 Unity 游戏压缩包</string>
+    <string name="unity_import_zip_working">正在导入 Unity 游戏…</string>
+    <string name="unity_import_zip_done">已导入 %1$s</string>
+    <string name="unity_import_zip_failed">导入失败：%1$s</string>
+    <string name="unity_import_zip_busy">还有游戏操作正在进行，请稍候</string>
+    <string name="unity_import_zip_unreadable">无法读取这个压缩包。</string>
+    <string name="unity_import_zip_empty">压缩包里没有找到可运行的游戏 exe。</string>
+    <string name="unity_import_zip_unsafe">压缩包包含不安全的路径。</string>
+    <string name="unity_import_zip_too_large">压缩包解压后过大，无法导入。</string>
+    <string name="unity_import_zip_bad">这个文件不是有效的 ZIP 压缩包。</string>
+    <string name="unity_import_zip_storage">无法创建游戏导入目录。</string>
+    <string name="unity_import_zip_copy">解压游戏文件失败。</string>
 </resources>
